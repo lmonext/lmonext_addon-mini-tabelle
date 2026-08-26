@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/mini/lmo-minitab.php
- * Fileversion: 1.2.4
+ * Fileversion: 1.3.0
  *
  * PHP version 8.2
  *
@@ -40,10 +40,11 @@
  */
 declare(strict_types=1);
 
-// Wird diese Datei direkt aufgerufen (URL/IFrame) oder per include() aus
-// einer anderen Datei eingebunden? Nur im direkten Fall wird ein
-// vollständiges HTML-Grundgerüst drumherum gebaut.
-$miniIsDirectCall = basename($_SERVER['SCRIPT_NAME'] ?? '') === 'lmo-minitab.php';
+// Wird diese Datei über den zentralen Controller addon-run.php aufgerufen
+// (der einzige noch erlaubte Aufrufweg, siehe addon/.htaccess) oder per
+// include() aus einer anderen Datei eingebunden? Nur im ersten Fall wird
+// ein vollständiges HTML-Grundgerüst drumherum gebaut.
+$miniIsDirectCall = defined('LMO_ADDON_STANDALONE_CALL');
 
 require_once __DIR__ . '/../../frontend/bootstrap.php';
 
@@ -85,6 +86,16 @@ function miniProjectRootUrlPrefix() : string
         return $prefix;
     }
 
+    // Zuverlässigster Fall: Aufruf über den zentralen Controller
+    // addon-run.php (der einzige noch erlaubte Aufrufweg, siehe
+    // addon/.htaccess) - der Controller kennt den korrekten, absoluten
+    // Web-Pfad zu diesem Addon-Ordner bereits genau, keine Rätselei über
+    // SCRIPT_FILENAME/Document-Root mehr nötig.
+    if (defined('LMO_ADDON_WEB_BASE')) {
+        $prefix = rtrim(dirname(rtrim(LMO_ADDON_WEB_BASE, '/'), 2), '/') . '/';
+        return $prefix;
+    }
+
     $projectRootDisk = rtrim(str_replace('\\', '/', dirname(__DIR__, 2)), '/');
     $scriptFilename  = str_replace('\\', '/', (string)($_SERVER['SCRIPT_FILENAME'] ?? ''));
     $scriptName      = (string)($_SERVER['SCRIPT_NAME'] ?? '');
@@ -102,7 +113,7 @@ function miniProjectRootUrlPrefix() : string
     // lässt (untypisches Server-Setup): bei Direktaufruf ist der Pfad relativ
     // zu addon/mini/ bekannt (zwei Ebenen hoch), bei include() bleibt nur
     // die (unsichere) Annahme, dass die Wrapper-Datei im Projekt-Root liegt.
-    $isDirectCall = basename($_SERVER['SCRIPT_NAME'] ?? '') === basename(__FILE__);
+    $isDirectCall = defined('LMO_ADDON_STANDALONE_CALL');
     $prefix = $isDirectCall ? '../../' : '';
     return $prefix;
 }
