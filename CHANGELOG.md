@@ -22,6 +22,10 @@ CHANGELOG.md des LMOnext-Kernprojekts unter den Abschnitten
   eine zu alte Core-Version blockieren). "1.9.0" ist die tatsächliche
   LMOnext-Core-Version, ab der der Addon-Manager überhaupt existiert.
 
+## Version 1.3.1
+
+- Sprachschlüssel liga_stand_datum ergänzt (addon/mini/lang/de.php + en.php) - bei systematischer Prüfung aller Addon-Sprachdateien festgestellt: dieser Schlüssel wird nur von diesem Addon genutzt, stand aber noch in der Core-Sprachdatei (jetzt dort entfernt, siehe lang/frontend/de.php 1.50.0). Funktional keine Änderung (der Schlüssel war ja bereits vorhanden und lieferte einen korrekten Text) - nur die korrekte Zuordnung.
+
 ## Version 1.3.0 (Sicherheitsüberarbeitung)
 
 - lmo-minitab.php 1.3.0, lmo-mininext.php 1.1.0: Aufruf-Erkennung von der

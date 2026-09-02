@@ -18,4 +18,5 @@ return [
     'mini_next_lost_short'       => 'N',
     'mini_next_home'             => 'Heim',
     'mini_next_away'             => 'Auswärts',
+    'liga_stand_datum'           => 'Stand: {datum}',
 ];
