@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/mini/lmo-mininext.php
- * Fileversion: 1.1.0
+ * Fileversion: 1.1.1
  *
  * PHP version 8.2
  *
@@ -45,7 +45,7 @@ require_once __DIR__ . '/../../frontend/bootstrap.php';
 
 // Standalone-Addon: eigene Sprachdateien explizit laden.
 if (function_exists('addonManager')) {
-    \addonManager()->loadLanguages('mini');
+    \addonManager()->loadLanguages('mini-tabelle');
 }
 
 // Dieses Addon ist bewusst zum Einbetten via iframe auf fremden Websites

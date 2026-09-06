@@ -1,6 +1,6 @@
 {
     "name": "mini-tabelle",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "type": "standalone",
     "standalone_entrypoints": ["lmo-minitab.php", "lmo-mininext.php"],
     "description": {

@@ -22,6 +22,10 @@ CHANGELOG.md des LMOnext-Kernprojekts unter den Abschnitten
   eine zu alte Core-Version blockieren). "1.9.0" ist die tatsächliche
   LMOnext-Core-Version, ab der der Addon-Manager überhaupt existiert.
 
+## Version 1.3.2 (KRITISCHER Bugfix - Sprachdatei wurde nie geladen)
+
+- KRITISCHER Bugfix (gemeldet: Sprachschlüssel "liga_stand_datum" erschien roh statt übersetzt): sowohl lmo-minitab.php (1.3.1) als auch lmo-mininext.php (1.1.1) riefen `addonManager()->loadLanguages('mini')` mit dem veralteten Addon-Namen auf, statt dem tatsächlichen Manifest-Namen "mini-tabelle" (siehe addon.json). Da loadLanguages() bei einem unbekannten Addon-Namen sofort und ohne Fehlermeldung zurückkehrt, wurde die eigene Sprachdatei dieses Addons dadurch NIE geladen - unabhängig davon, welche Sprache eingestellt war. Blieb lange unbemerkt, solange alle vom Addon genutzten Sprachschlüssel noch im Core lagen; erst sichtbar geworden, nachdem liga_stand_datum korrekt in die eigene Sprachdatei dieses Addons verschoben wurde. Betrifft ausschließlich dieses Addon - alle anderen Standalone-Addons (viewer, ewige, tabellenrechner, relegation, url-import) wurden zur Sicherheit ebenfalls geprüft und riefen loadLanguages() bereits korrekt mit ihrem tatsächlichen Manifest-Namen auf.
+
 ## Version 1.3.1
 
 - Sprachschlüssel liga_stand_datum ergänzt (addon/mini/lang/de.php + en.php) - bei systematischer Prüfung aller Addon-Sprachdateien festgestellt: dieser Schlüssel wird nur von diesem Addon genutzt, stand aber noch in der Core-Sprachdatei (jetzt dort entfernt, siehe lang/frontend/de.php 1.50.0). Funktional keine Änderung (der Schlüssel war ja bereits vorhanden und lieferte einen korrekten Text) - nur die korrekte Zuordnung.
