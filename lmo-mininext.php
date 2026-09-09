@@ -25,7 +25,7 @@
  * Variante 2 – per IFrame/direkter URL (z.B. wenn kein PHP auf dem externen
  * Server verfügbar ist):
  *
- *   <iframe src="https://.../addon/mini/lmo-mininext.php?mini_liga=3"
+ *   <iframe src="https://.../addon-run.php?addon=mini&file=lmo-mininext.php&mini_liga=3&mini_a=1"
  *           frameborder="0" width="220" height="420" scrolling="no"></iframe>
  *
  * Steuerparameter (GET hat immer Vorrang vor vorher gesetzten PHP-Variablen):

@@ -3,7 +3,7 @@
   Reines Markup + Platzhalter (siehe addon/mini/lmo-minitab.php), kein PHP.
 -->
 <style>
-.lmo-mini-wrap{display:inline-block;max-width:340px;width:100%;box-sizing:border-box;
+.lmo-mini-wrap{display:inline-block;max-width:240px;width:100%;box-sizing:border-box;
   font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
 .lmo-mini{width:100%;max-width:100%;border-collapse:collapse;table-layout:auto;
   font-size:.8rem;background:#fff;border:1px solid #e3e7ee;border-radius:8px;overflow:hidden}
@@ -27,7 +27,7 @@
   <tr class="<!--Class-->" style="<!--Style-->">
     <td class="lmo-mini-platz"><!--Platz--></td>
     <td class="lmo-mini-logo"><!--Logo--></td>
-    <td class="lmo-mini-team" title="<!--TeamLang-->"><!--Team--></td>
+    <td class="lmo-mini-team" title="<!--TeamLang-->"><!--TeamMittel--></td>
     <td class="lmo-mini-diff"><!--Tordifferenz--></td>
     <td class="lmo-mini-pkt"><!--Punkte--></td>
   </tr>
