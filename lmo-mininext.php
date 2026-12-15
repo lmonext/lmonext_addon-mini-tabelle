@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/mini/lmo-mininext.php
- * Fileversion: 1.1.1
+ * Fileversion: 1.1.2
  *
  * PHP version 8.2
  *
@@ -19,13 +19,13 @@
  *   $mini_liga     = 3;          // Liga-ID, in der nach dem nächsten Spiel gesucht wird (Pflicht)
  *   $mini_a        = null;       // Team-ID von Team A; leer = Lieblingsmannschaft der Liga
  *   $mini_b        = null;       // Team-ID von Team B; leer = automatisch ermittelter nächster Gegner
- *   $mini_template = 'mininext'; // Template aus /addon/mini/templates/{name}.tpl.php
- *   include('/PfadZuLMOnext/addon/mini/lmo-mininext.php');
+ *   $mini_template = 'mininext'; // Template aus /addon/mini-tabelle/templates/{name}.tpl.php
+ *   include('/PfadZuLMOnext/addon/mini-tabelle/lmo-mininext.php');
  *
  * Variante 2 – per IFrame/direkter URL (z.B. wenn kein PHP auf dem externen
  * Server verfügbar ist):
  *
- *   <iframe src="https://.../addon-run.php?addon=mini&file=lmo-mininext.php&mini_liga=3&mini_a=1"
+ *   <iframe src="https://.../addon-run.php?addon=mini-tabelle&file=lmo-mininext.php&mini_liga=3&mini_a=1"
  *           frameborder="0" width="220" height="420" scrolling="no"></iframe>
  *
  * Steuerparameter (GET hat immer Vorrang vor vorher gesetzten PHP-Variablen):
@@ -35,7 +35,7 @@
  *   mini_b         Team-ID von Team B (fester Gegner). Leer = wird automatisch aus
  *                  dem gefundenen nächsten/letzten Spiel von Team A ermittelt
  *   mini_template  Name der Template-Datei ohne Endung (Standard: "mininext"),
- *                  Datei muss unter /addon/mini/templates/{name}.tpl.php liegen
+ *                  Datei muss unter /addon/mini-tabelle/templates/{name}.tpl.php liegen
  */
 declare(strict_types=1);
 

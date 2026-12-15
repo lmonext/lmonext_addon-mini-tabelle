@@ -2,7 +2,7 @@
 /**
  * Project: LMOnext
  * Filename: addon/mini/lmo-minitab.php
- * Fileversion: 1.3.1
+ * Fileversion: 1.3.2
  *
  * PHP version 8.2
  *
@@ -20,8 +20,8 @@
  *   $mini_platz    = null;     // Zentrum des Ausschnitts; leer = Lieblingsmannschaft
  *   $mini_ueber    = 3;        // Plätze über dem Zentrum
  *   $mini_unter    = 2;        // Plätze unter dem Zentrum
- *   $mini_template = 'standard'; // Template aus /addon/mini/templates/{name}.tpl.php
- *   include('/PfadZuLMOnext/addon/mini/lmo-minitab.php');
+ *   $mini_template = 'standard'; // Template aus /addon/mini-tabelle/templates/{name}.tpl.php
+ *   include('/PfadZuLMOnext/addon/mini-tabelle/lmo-minitab.php');
  *
  * Variante 2 – per IFrame/direkter URL (z.B. wenn kein PHP auf dem externen
  * Server verfügbar ist):
@@ -36,7 +36,7 @@
  *   mini_ueber     Anzahl Plätze oberhalb des Zentrums (Standard: 2)
  *   mini_unter     Anzahl Plätze unterhalb des Zentrums (Standard: 2)
  *   mini_template  Name der Template-Datei ohne Endung (Standard: "standard"),
- *                  Datei muss unter /addon/mini/templates/{name}.tpl.php liegen
+ *                  Datei muss unter /addon/mini-tabelle/templates/{name}.tpl.php liegen
  */
 declare(strict_types=1);
 

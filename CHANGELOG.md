@@ -8,6 +8,10 @@ Die vollständige Entwicklungshistorie bis zur Extraktion steht im
 CHANGELOG.md des LMOnext-Kernprojekts unter den Abschnitten
 `addon/mini/*`.
 
+## Version 1.3.3
+
+- Kommentar-Korrektur (kein Funktionsunterschied): In lmo-mininext.php und lmo-minitab.php nennen die Aufrufbeispiele jetzt den tatsächlichen Ordnernamen "mini-tabelle" (include-Pfad, Template-Pfad, iframe-Parameter addon=mini-tabelle). Vorher stand dort der alte Ordnername "mini".
+
 ## Aktuelle Version: 1.2.4
 
 - Als eigenständiges addon.json-Paket verpackt (Templates/Sprachdateien
